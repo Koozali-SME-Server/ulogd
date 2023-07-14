@@ -1,0 +1,10 @@
+/var/log/ulogd/ulogd.log /var/log/ulogd/ulogd.syslogemu {
+    missingok
+    notifempty
+    weekly
+    compress
+    sharedscripts
+    postrotate
+	/etc/init.d/ulogd reload > /dev/null 2>&1
+    endscript
+}
