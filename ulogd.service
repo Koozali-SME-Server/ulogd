@@ -1,0 +1,18 @@
+[Unit]
+Description=Netfilter Userspace Logging Daemon
+Before=masq.service
+
+[Service]
+User=root
+Group=root
+Restart=always
+TimeoutSec=0
+Type=forking
+
+PIDFile=/run/ulog/ulogd.pid
+ExecStart=/usr/sbin/ulogd --daemon --uid ulog --pidfile /run/ulog/ulogd.pid
+ExecReload=/bin/kill -HUP $MAINPID
+
+[Install]
+WantedBy=sme-server.target multi-user.target
+
